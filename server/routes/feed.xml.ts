@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
     })
 
     posts.forEach((post) => {
-      const link = new URL(`/${post.path}`, siteUrl).toString()
+      const link = new URL(post.path, siteUrl).toString()
       feed.addItem({
         title: post.title ?? 'Untitled Post',
         description: post.description,
