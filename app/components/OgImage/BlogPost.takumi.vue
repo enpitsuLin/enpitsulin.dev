@@ -54,6 +54,10 @@ const { siteUrl, title: siteTitle, description: siteDescription } = useAppConfig
       viewBox="0 0 128 128"
     >
       <defs>
+        <linearGradient id="prefix__a" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#464d50" />
+          <stop offset="100%" stop-color="#1f2324" />
+        </linearGradient>
         <linearGradient id="prefix__c" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#5ba3c0" />
           <stop offset="100%" stop-color="#337c95" />
