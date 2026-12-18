@@ -1,3 +1,3 @@
-import { eventHandler } from 'h3'
+import { defineHandler } from 'nuxt/server'
 
-export default eventHandler(() => 'pong')
+export default defineHandler(() => 'pong')

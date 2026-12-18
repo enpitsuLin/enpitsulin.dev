@@ -1,9 +1,9 @@
 import { env } from 'cloudflare:workers'
-import { createError, eventHandler } from 'h3'
 import mime from 'mime'
+import { createError, defineHandler, getRouterParam } from 'nuxt/server'
 
-export default eventHandler(async (event) => {
-  const { pathname } = event.context.params || {}
+export default defineHandler(async (event) => {
+  const pathname = getRouterParam(event, 'pathname')
   if (!pathname) {
     throw createError({
       status: 400,

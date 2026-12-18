@@ -23,6 +23,14 @@ export default defineNuxtConfig({
 
   site: { url: 'https://enpitsulin.dev' },
 
+  appConfig: {
+    author: 'enpitsulin',
+    siteUrl: 'https://enpitsulin.dev',
+    title: 'Promise { <pending> }',
+    description: 'What are you looking for?',
+    defaultOgImage: 'https://enpitsulin.dev/placeholder-social.png',
+  },
+
   ogImage: {
     zeroRuntime: true,
   },
@@ -83,6 +91,9 @@ export default defineNuxtConfig({
   },
 
   mdc: {
+    highlight: {
+      shikiEngine: 'javascript',
+    },
     components: {
       map: {
         details: 'prose-details',
@@ -149,7 +160,6 @@ export default defineNuxtConfig({
     viewTransition: true,
     inlineRouteRules: true,
     payloadExtraction: false,
-    renderJsonPayloads: true,
   },
 
   runtimeConfig: {
@@ -161,11 +171,10 @@ export default defineNuxtConfig({
     },
   },
 
-  future: { compatibilityVersion: 5 },
   compatibilityDate: '2026-04-03',
 
   nitro: {
-    preset: 'cloudflare-durable',
+    preset: 'cloudflare-module',
     typescript: {
       tsConfig: {
         compilerOptions: {
@@ -197,16 +206,8 @@ export default defineNuxtConfig({
       },
     },
 
-    esbuild: {
-      options: {
-        target: 'esnext',
-      },
-    },
     experimental: {
       websocket: true,
-    },
-    unenv: {
-      external: ['cloudflare:workers'],
     },
     prerender: {
       crawlLinks: true,
@@ -236,6 +237,10 @@ export default defineNuxtConfig({
       compilerOptions: {
         types: ['@cloudflare/workers-types'],
       },
+      include: ['./types/shared-app.config.d.ts'],
+    },
+    serverTsConfig: {
+      include: ['./content/types.d.ts'],
     },
   },
 })

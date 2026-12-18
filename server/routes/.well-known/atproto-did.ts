@@ -1,5 +1,5 @@
-import { defineEventHandler } from 'h3'
+import { defineHandler } from 'nuxt/server'
 
-export default defineEventHandler(() => {
+export default defineHandler(() => {
   return 'did:plc:gyhi4cjwr6hsjsdkft2rdf5i'
 })

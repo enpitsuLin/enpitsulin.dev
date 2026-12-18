@@ -1,12 +1,10 @@
-import { defineEventHandler, setHeaders } from 'h3'
+import { defineHandler } from 'nuxt/server'
 
-export default defineEventHandler((event) => {
-  setHeaders(event, {
-    'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Access-Control-Allow-Headers': 'Upgrade, Accept, Content-Type, User-Agent',
-  })
+export default defineHandler((event) => {
+  event.res.headers.set('Content-Type', 'application/json')
+  event.res.headers.set('Access-Control-Allow-Origin', '*')
+  event.res.headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS')
+  event.res.headers.set('Access-Control-Allow-Headers', 'Upgrade, Accept, Content-Type, User-Agent')
 
   return {
     names: {

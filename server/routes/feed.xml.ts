@@ -1,9 +1,8 @@
 import { queryCollection } from '@nuxt/content/server'
 import { Feed } from 'feed'
-import { defineEventHandler, setHeader } from 'h3'
-import { useAppConfig } from '#imports'
+import { defineHandler, useAppConfig } from 'nuxt/server'
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   try {
     const posts = await queryCollection(event, 'blog')
       .order('publishedAt', 'DESC')
@@ -40,7 +39,7 @@ export default defineEventHandler(async (event) => {
       })
     })
 
-    setHeader(event, 'Content-Type', 'text/xml')
+    event.res.headers.set('Content-Type', 'text/xml')
     return feed.rss2()
   }
   catch (e) {
