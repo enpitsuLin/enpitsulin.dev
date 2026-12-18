@@ -1,0 +1,12 @@
+diff --git a/dist/_build/vite.dev.mjs b/dist/_build/vite.dev.mjs
+--- a/dist/_build/vite.dev.mjs
++++ b/dist/_build/vite.dev.mjs
+@@ -221,6 +221,8 @@ async function configureViteDevServer(ctx, server) {
+ 		const viteHmrBase = _getViteHmrBase(server);
+ 		server.httpServer?.on("upgrade", (req, socket, head) => {
+ 			if (viteHmrBase && _isViteHmrUpgrade(req, viteHmrBase)) return;
++			// Vite DevTools handles this upgrade on the same HTTP server.
++			if (server.config.devtools && req.url?.split("?", 1)[0] === "/__devtools/__ws") return;
+ 			if (ctx.devApp?.proxyUpgrade(req, socket, head)) return;
+ 			if (websocket) nitroEnv.devServer.upgrade?.({ node: {
+ 				req,

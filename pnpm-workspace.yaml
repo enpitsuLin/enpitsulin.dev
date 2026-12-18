@@ -28,6 +28,7 @@ onlyBuiltDependencies:
 
 # @nuxtjs/mdc emits bare imports in .nuxt/mdc-*.mjs that Nitro v3 resolves from the project root.
 patchedDependencies:
+  nitro@3.0.261211-rc: patches/nitro@3.0.261211-rc.patch
   nuxt-studio@1.8.2: patches/nuxt-studio@1.8.2.patch
 
 publicHoistPattern:
