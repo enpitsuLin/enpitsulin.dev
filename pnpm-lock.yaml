@@ -162,6 +162,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  nuxt-studio@1.8.2: 4277d31bab9ebc1bb1543793883aeffd5673c7595f2a33ecd30329e55dac11c9
+
 importers:
 
   .:
@@ -210,7 +213,7 @@ importers:
         version: 5.0.0-alpha.0(c3227f3e71dfdaccd4557bc0dd1dbbe3)
       nuxt-studio:
         specifier: ^1.8.2
-        version: 1.8.2(@nuxt/schema@4.6.4)(@oxc-project/types@0.163.0)(@parcel/watcher@2.5.6)(confbox@0.3.2)(db0@0.4.2)(dotenv@17.4.0)(esbuild@0.28.2)(giget@3.3.1)(ioredis@5.11.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@4.67.4)(srvx@1.0.10)(vite@8.4.4)(vue@3.5.47(typescript@6.0.3))(webpack@5.105.4(esbuild@0.28.2))
+        version: 1.8.2(patch_hash=4277d31bab9ebc1bb1543793883aeffd5673c7595f2a33ecd30329e55dac11c9)(@nuxt/schema@4.6.4)(@oxc-project/types@0.163.0)(@parcel/watcher@2.5.6)(confbox@0.3.2)(db0@0.4.2)(dotenv@17.4.0)(esbuild@0.28.2)(giget@3.3.1)(ioredis@5.11.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@4.67.4)(srvx@1.0.10)(vite@8.4.4)(vue@3.5.47(typescript@6.0.3))(webpack@5.105.4(esbuild@0.28.2))
       ofetch:
         specifier: ^1.5.1
         version: 1.5.1
@@ -14895,7 +14898,7 @@ snapshots:
       - unplugin
       - zod
 
-  nuxt-studio@1.8.2(@nuxt/schema@4.6.4)(@oxc-project/types@0.163.0)(@parcel/watcher@2.5.6)(confbox@0.3.2)(db0@0.4.2)(dotenv@17.4.0)(esbuild@0.28.2)(giget@3.3.1)(ioredis@5.11.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@4.67.4)(srvx@1.0.10)(vite@8.4.4)(vue@3.5.47(typescript@6.0.3))(webpack@5.105.4(esbuild@0.28.2)):
+  nuxt-studio@1.8.2(patch_hash=4277d31bab9ebc1bb1543793883aeffd5673c7595f2a33ecd30329e55dac11c9)(@nuxt/schema@4.6.4)(@oxc-project/types@0.163.0)(@parcel/watcher@2.5.6)(confbox@0.3.2)(db0@0.4.2)(dotenv@17.4.0)(esbuild@0.28.2)(giget@3.3.1)(ioredis@5.11.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@4.67.4)(srvx@1.0.10)(vite@8.4.4)(vue@3.5.47(typescript@6.0.3))(webpack@5.105.4(esbuild@0.28.2)):
     dependencies:
       '@ai-sdk/gateway': 4.0.171(zod@4.6.7)
       '@ai-sdk/vue': 4.0.199(vue@3.5.47(typescript@6.0.3))(zod@4.6.7)

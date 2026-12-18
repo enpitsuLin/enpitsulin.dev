@@ -27,6 +27,9 @@ onlyBuiltDependencies:
   - '@resvg/resvg-js'
 
 # @nuxtjs/mdc emits bare imports in .nuxt/mdc-*.mjs that Nitro v3 resolves from the project root.
+patchedDependencies:
+  nuxt-studio@1.8.2: patches/nuxt-studio@1.8.2.patch
+
 publicHoistPattern:
   - '*eslint*'
   - '*prettier*'
