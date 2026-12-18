@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { RouteMap } from 'vue-router'
-import { motion } from 'motion-v'
 
 const { href, match } = defineProps<{
   href: string
@@ -23,17 +22,36 @@ const isActive = computed(() => {
     cursor-pointer px-3
     :to="href"
   >
-    <motion.div
+    <div
       v-if="isActive"
-      layout-id="navbar-link"
       bg="zinc-800 dark:zinc-200"
-      class="absolute inset-0 rounded-full shadow-md"
-      :style="{
-        originY: 'top', // workaround https://github.com/motiondivision/motion/issues/1535
-      }"
+      class="navbar-link-pill absolute inset-0 rounded-full shadow-md"
     />
     <span class="relative">
       <slot />
     </span>
   </NuxtLink>
 </template>
+
+<style scoped>
+.navbar-link-pill {
+  animation: navbar-pill-in 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes navbar-pill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-link-pill {
+    animation: none;
+  }
+}
+</style>

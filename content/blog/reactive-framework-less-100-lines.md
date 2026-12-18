@@ -99,7 +99,7 @@ interface State<T = any> {
 }
 ```
 
-如果用 class 来写应该大多数人会直接 `class StateImpl implements State` 但是vanjs 为了极致的 size 没有选择 class (实际上几个 minor 之前还是class \:satisfied:)
+如果用 class 来写应该大多数人会直接 `class StateImpl implements State` 但是vanjs 为了极致的 size 没有选择 class (实际上几个 minor 之前还是class 😆)
 
 vanjs是怎么做的呢, 其实很简单直接用个对象字面量以及将其**proto**指向这个`stateProto`就ok了,显著减少代码体积
 

@@ -1,3 +1,19 @@
+import type { FileAfterParseHook } from '@nuxt/content'
+import { pathToFileURL } from 'node:url'
+import { estimate } from 'lesetid'
+
+function collectText(node: unknown): string {
+  if (typeof node === 'string')
+    return node
+  if (!Array.isArray(node))
+    return ''
+  // Minimark element: [tag, props, ...children]; skip code blocks for reading time.
+  const [tag, , ...children] = node
+  if (tag === 'pre')
+    return ''
+  return children.map(collectText).join('')
+}
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -36,20 +52,7 @@ export default defineNuxtConfig({
   },
 
   fonts: {
-    // Resolve site-wide faces before Vite builds so client asset IDs cannot leak into SSR CSS.
-    providers: {
-      cdn: '~~/providers/cdn',
-    },
     families: [
-      {
-        name: 'HarmonyOS Sans SC',
-        provider: 'cdn',
-        global: true,
-        weights: [400, 500, 700],
-        styles: ['normal'],
-        // The upstream Chinese fonts are full files, so load them only when used.
-        preload: false,
-      },
       {
         name: 'Inter',
         provider: 'google',
@@ -70,9 +73,9 @@ export default defineNuxtConfig({
         provider: 'fontsource',
         weights: [400, 600],
         styles: ['normal'],
-        // Use complete Chinese faces so Takumi can render every title character.
+        // Only needed when Takumi renders OG images, never loaded by the site itself.
         subsets: ['chinese-simplified'],
-        global: true,
+        global: false,
         preload: false,
       },
     ],
@@ -107,6 +110,10 @@ export default defineNuxtConfig({
       markdown: {
         rehypePlugins: {
           'rehype-unwrap-images': {},
+        },
+        remarkPlugins: {
+          // Avoids loading the CJS node-emoji/emojilib chain; emojis are written as unicode directly.
+          'remark-emoji': false,
         },
         toc: {
           depth: 3,
@@ -155,6 +162,28 @@ export default defineNuxtConfig({
     ],
   },
 
+  hooks: {
+    'content:file:afterParse': function (ctx: FileAfterParseHook) {
+      if (ctx.collection.name !== 'blog')
+        return
+
+      const body = ctx.content.body as { value?: unknown[] } | null | undefined
+      const text = collectText(body?.value ?? [])
+      const { minutes, time, words, chars, text: label } = estimate(text)
+      const meta = (ctx.content.meta ?? {}) as Record<string, unknown>
+      ctx.content.meta = {
+        ...meta,
+        estimation: {
+          minutes,
+          time,
+          words,
+          chars,
+          text: label,
+        },
+      }
+    },
+  },
+
   experimental: {
     typedPages: true,
     viewTransition: true,
@@ -175,6 +204,19 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'cloudflare-module',
+    // Vite's workerd module runner does not provide `import.meta.url`, which ipx (via nuxt-studio) needs.
+    noExternals: [/^ipx$/, /\/ipx\//],
+    buildPlugins: [
+      {
+        name: 'ipx-import-meta-url',
+        apply: 'serve',
+        transform(code, id) {
+          if (!id.includes('/ipx/dist/'))
+            return
+          return code.replaceAll('import.meta.url', JSON.stringify(pathToFileURL(id).href))
+        },
+      },
+    ],
     typescript: {
       tsConfig: {
         compilerOptions: {
@@ -221,7 +263,6 @@ export default defineNuxtConfig({
       include: [
         '@ark-ui/vue/*',
         '@ark-ui/vue',
-        'motion-v',
       ],
     },
   },

@@ -14,6 +14,7 @@ const { data: posts } = await useAsyncData(
   () => `blog-page-${route.params.page || 1}`,
   () => {
     return queryCollection('blog')
+      .select('title', 'path', 'publishedAt', 'tags', 'excerpt', 'description')
       .order('publishedAt', 'DESC')
       .limit(10)
       .skip((normalizePage(route.params.page) - 1) * 10)

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { data } = await useAsyncData('recent-post', () =>
   queryCollection('blog')
+    .select('title', 'path', 'publishedAt', 'tags', 'excerpt', 'description')
     .limit(2)
     .order('publishedAt', 'DESC')
     .all())

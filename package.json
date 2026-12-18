@@ -28,7 +28,6 @@
     "feed": "^6.0.0",
     "lesetid": "^2.1.1",
     "mime": "^4.1.2",
-    "motion-v": "^2.10.0",
     "nitro": "^3.0.261211-rc",
     "nuxt": "5.0.0-alpha.0",
     "nuxt-studio": "^1.8.2",

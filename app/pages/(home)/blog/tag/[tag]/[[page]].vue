@@ -17,6 +17,7 @@ const { data: posts } = await useAsyncData(
   () => `blog-tag-${tag}-page-${route.params.page || 1}`,
   () => {
     return queryCollection('blog')
+      .select('title', 'path', 'publishedAt', 'tags', 'excerpt', 'description')
       .where('tags', 'LIKE', tagPattern)
       .order('publishedAt', 'DESC')
       .limit(10)

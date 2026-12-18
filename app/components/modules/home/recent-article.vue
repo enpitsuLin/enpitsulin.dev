@@ -2,7 +2,7 @@
 import type { BlogCollectionItem } from '@nuxt/content'
 
 interface Props {
-  article: BlogCollectionItem
+  article: Pick<BlogCollectionItem, 'title' | 'path' | 'publishedAt' | 'tags' | 'excerpt' | 'description'>
 }
 const { article } = defineProps<Props>()
 </script>
