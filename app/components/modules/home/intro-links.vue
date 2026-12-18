@@ -6,7 +6,7 @@ const props = defineProps<{
 const links = [
   {
     name: 'Email',
-    href: 'mailto://enpitsulin@gmail.com',
+    href: 'mailto:enpitsulin@gmail.com',
     icon: 'i-mingcute:mail-line',
     class: 'bg-#c45040',
   },
