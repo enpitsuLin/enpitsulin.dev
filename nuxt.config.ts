@@ -51,6 +51,11 @@ export default defineNuxtConfig({
     zeroRuntime: true,
   },
 
+  // Nitro dev runs in workerd, where IPX cannot read public files; production already resolves to none.
+  image: {
+    provider: 'none',
+  },
+
   fonts: {
     families: [
       {
@@ -263,6 +268,8 @@ export default defineNuxtConfig({
       include: [
         '@ark-ui/vue/*',
         '@ark-ui/vue',
+        '@shikijs/*',
+        'rehype-unwrap-images',
       ],
     },
   },
