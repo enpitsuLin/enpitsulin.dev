@@ -10,11 +10,14 @@ definePageMeta({
 
 const route = useRoute('blog-tag-tag-page')
 
+const tag = route.params.tag
+const tagPattern = `%"${tag}"%`
+
 const { data: posts } = await useAsyncData(
-  () => `blog-tag-page-${route.params.page || 1}`,
+  () => `blog-tag-${tag}-page-${route.params.page || 1}`,
   () => {
     return queryCollection('blog')
-      .where('tags', 'LIKE', `%${route.params.tag}%`)
+      .where('tags', 'LIKE', tagPattern)
       .order('publishedAt', 'DESC')
       .limit(10)
       .skip((normalizePage(route.params.page) - 1) * 10)
@@ -22,8 +25,8 @@ const { data: posts } = await useAsyncData(
   },
 )
 
-const { data: count } = await useAsyncData(`blog-count`, () => {
-  return queryCollection('blog').where('tags', 'LIKE', `%${route.params.tag}%`).count()
+const { data: count } = await useAsyncData(`blog-tag-count-${tag}`, () => {
+  return queryCollection('blog').where('tags', 'LIKE', tagPattern).count()
 })
 
 const paginationOptions = computed<UsePaginationProps>(() => ({
