@@ -209,6 +209,8 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'cloudflare-module',
+    // @nuxt/nitro-server does not forward builder: 'vite' to createNitro, which breaks Nitro's Vite dev worker export detection for $DurableObject.
+    builder: 'vite',
     // Vite's workerd module runner does not provide `import.meta.url`, which ipx (via nuxt-studio) needs.
     noExternals: [/^ipx$/, /\/ipx\//],
     buildPlugins: [

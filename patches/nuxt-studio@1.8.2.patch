@@ -1,5 +1,5 @@
 diff --git a/dist/module/module.mjs b/dist/module/module.mjs
-index c45fb027a0c52c51a21c1daf77d27d9b0ab958e5..755a2ce99e8b527f98dcc91183c01e1f664548ba 100644
+index c45fb027a0c52c51a21c1daf77d27d9b0ab958e5..7cd52ae365435b2abeaf74a9c9b020c2c08bfe90 100644
 --- a/dist/module/module.mjs
 +++ b/dist/module/module.mjs
 @@ -4,7 +4,7 @@ import { resolve } from 'node:path';
@@ -11,3 +11,23 @@ index c45fb027a0c52c51a21c1daf77d27d9b0ab958e5..755a2ce99e8b527f98dcc91183c01e1f
  import { readFile } from 'node:fs/promises';
  
  const version = "1.8.2";
+@@ -12,8 +12,8 @@ const version = "1.8.2";
+ const VIRTUAL_MEDIA_COLLECTION_NAME = "public-assets";
+ 
+ function setupDevMode(nuxt, runtime, publicAssetsStorage) {
+-  nuxt.options.nitro.storage = {
+-    ...nuxt.options.nitro.storage,
++  nuxt.options.nitro.kv = {
++    ...nuxt.options.nitro.kv,
+     nuxt_studio_content: {
+       driver: "fs",
+       base: resolve(nuxt.options.rootDir, "content")
+@@ -24,7 +24,7 @@ function setupDevMode(nuxt, runtime, publicAssetsStorage) {
+     handler: runtime("./server/routes/dev/content/[...path]")
+   });
+   if (publicAssetsStorage) {
+-    nuxt.options.nitro.storage.nuxt_studio_public_assets = {
++    nuxt.options.nitro.kv.nuxt_studio_public_assets = {
+       driver: "fs",
+       base: resolve(nuxt.options.rootDir, "public")
+     };
