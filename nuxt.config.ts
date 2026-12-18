@@ -16,7 +16,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/blog': { prerender: true },
     '/blog/**': { prerender: true },
-    'feed.xml': { prerender: true },
+    '/feed.xml': { prerender: true },
     '/sparks': { prerender: false },
     '/api/sparks': { prerender: false },
   },
@@ -211,7 +211,7 @@ export default defineNuxtConfig({
     },
     prerender: {
       crawlLinks: true,
-      routes: ['/'],
+      routes: ['/', '/feed.xml'],
     },
     // minify: false,
   },
